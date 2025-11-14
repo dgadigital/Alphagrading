@@ -1,0 +1,192 @@
+// .zoomContainer {
+//     display: none;
+// }
+// .cards-wrapper {
+//   overflow: hidden;
+//   position: relative;
+// }
+.card-details {
+
+    .top-info {
+        padding-top: 50px;
+        padding-bottom: 50px;
+
+        h1 {
+            font-size: 35px;
+            font-weight: 700;
+            color: #454545;
+            max-width: 700px;
+            margin: 0 auto;
+
+            @media (max-width: 767px) {
+                font-size: 30px;
+            }
+        }
+
+        .grade {
+            margin: 0 auto;
+            padding: 20px 25px;
+            background-color: #000;
+            color: #fff;
+            text-transform: uppercase;
+            display: flex;
+            width: fit-content;
+            flex-direction: column;
+
+             @media (max-width: 767px) {
+                    padding: 15px 20px;
+             }
+
+            .text {
+                font-size: 20px;
+            }
+
+            .number {
+                font-size: 60px;
+                font-weight: 400;
+                line-height: 60px;
+
+                @media (max-width: 767px) {
+                    font-size: 40px;
+                    line-height: 40px;
+                }
+            }
+        }
+
+        .card-id {
+            margin: 20px auto 20px auto;
+            padding: 5px 25px;
+            background-color: #BB9A6C;
+            width: fit-content;
+            font-size: 35px;
+            color: #fff;
+
+             @media (max-width: 767px) {
+                font-size: 30px;
+            }
+        }
+    }
+
+    .card-image {
+        padding-top: 30px;
+        padding-bottom: 30px;
+
+        @media (max-width: 767px) {
+            padding-bottom: 70px;
+        }
+        
+
+        .title-mobile {
+            display: none;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            
+            @media (max-width: 767px) {
+                display: block;
+            }
+        }
+
+        .description-mobile {
+            display: none;
+            text-align: center;
+            font-size: 16px;
+            font-style: italic;
+
+            @media (max-width: 767px) {
+                display: block;
+                margin-bottom: 20px;
+            }
+        }
+
+        .cards-wrapper {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+
+            .desktop-title {
+                padding-bottom: 15px;
+                text-align: center;
+                font-weight: 500;
+                font-size: 25px;
+
+                @media (max-width: 767px) {
+                    display: none;
+                }
+            }
+
+
+            .image-wrapper {
+                position: relative;
+                width: 100%;
+                max-width: 350px;
+                margin: auto;
+                overflow: hidden; /* prevent zoom window from overlapping on small screens */
+            }
+
+            .zoom-img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            .zoomContainer {
+                z-index: 9999 !important;
+            }
+        }
+    }
+
+    .bottom-info {
+        padding-top: 30px;
+        padding-bottom: 50px;
+
+        .table-title {
+            padding-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .bottom-info-wrapper {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+
+            @media (max-width: 767px) {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        .item {
+            width: 40%;
+
+            @media (max-width: 767px) {
+                width: 100%;
+            }
+        }
+
+        table {
+            width: 100%;
+
+            th, td {    
+                padding-bottom: 10px;
+                width: 50%;
+            }
+        }
+
+        .item-information {
+            @media (max-width: 767px) {
+                border-bottom: 1px solid rgba(0, 0, 0, .1);
+                padding-bottom: 30px;
+                margin-bottom: 30px;
+            }
+        }
+    }
+}
+
+//  .zoomContainer {
+//     max-width: 100% !important;
+//     overflow: hidden !important;
+//     right: 0 !important;
+//     left: 0 !important;
+//     transform: scale(0.8); /* optional: scale down zoom on tablets */
+//   }

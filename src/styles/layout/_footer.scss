@@ -1,0 +1,44 @@
+//main: ../main.scss
+
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the footer of the site/application.
+// -----------------------------------------------------------------------------
+
+footer {
+    background-color: $dark-black;
+    padding-top: 50px;
+    padding-bottom: 30px;
+
+    .footer-menu {
+        padding-bottom: 15px;
+        ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 50px;
+            justify-content: center;
+
+            @media (max-width: 767px) {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            li {
+                // text-transform: uppercase;
+                color: #fff;
+                font-size: 18px;
+                font-weight: 300;
+
+                a {
+                    color: #fff;
+                    &:hover {
+                        text-decoration: none;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+}

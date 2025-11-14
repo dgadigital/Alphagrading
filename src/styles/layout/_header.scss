@@ -1,0 +1,225 @@
+//main: ../main.scss
+
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the header of the site/application.
+// -----------------------------------------------------------------------------
+
+header {
+
+    .navbar {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .navbar-brand {
+        img {
+            @media (max-width: 1199px) {
+                width: 70px;
+            }
+        }
+    }
+
+    .navbar-toggler {
+        .icon-bar {
+                background: #fff;
+                border-radius: 50px;
+                width: 30px;
+                
+                height: 2px;
+        }
+
+        .icon-bar+.icon-bar {
+            margin-top: 5px;
+        }
+
+        &.open .icon-bar+.icon-bar {
+            margin-top: 6px;
+        }
+        
+    }
+
+    .search-icon {
+        margin-right: 20px;
+        cursor: pointer;
+
+        img {
+            @media (max-width: 1199px) {
+                // width: 50px;
+            }
+        }
+    }
+
+    .nav-controls {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-main-title {
+        font-size: 40px;
+        font-family: Assistant;
+        color: #fff;
+        // font-weight: 600;
+
+        @media (max-width: 1199px) {
+            font-size: 35px;
+        }
+
+        @media (max-width: 767px) {
+            display: none;
+        }
+    }
+
+    .nav-main-title-mobile {
+        display: none;
+        font-size: 30px;
+        font-family: Assistant;
+        color: #fff;
+        // font-weight: 600;
+        padding-top: 15px;
+        padding-bottom: 15px;
+        background-color: #353535;
+        text-align: center;
+
+        @media (max-width: 767px) {
+            display: block;
+        }
+
+        @media (max-width: 470px) {
+            font-size: 25px;
+        }
+    }
+
+    // .center-menu {
+    //     &.open {
+    //         .nav-main-title {
+    //             display: none;
+    //         }
+    //     }
+    // }
+
+    .navbar-collapse {
+        .navbar-nav {
+            z-index: 999;
+            flex-direction: row;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 300;
+            // text-transform: uppercase;
+            justify-content: space-between;
+            min-width: 350px;
+
+            .nav-item {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+
+            a {
+                color: #fff;
+
+                // &:hover {
+                //     text-decoration: underline;
+                // }
+            }
+
+            @media (max-width: 767px) {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                height: 100%;
+                width: 70%;
+                background: #bb9a6c;
+                transition: 0.3s all;
+
+                flex-direction: column;
+                justify-content: flex-start;
+                min-width: auto;
+                padding-top: 30px;
+                padding-left: 10px;
+            }
+        }
+        
+        &.open {
+            .navbar-nav {
+                @media (max-width: 767px) {
+                    transition: 0.3s all;
+                    left: 0;
+                    box-shadow: 32px 0 47px -8px rgba(0, 0, 0, .2);
+                }
+            }   
+        }
+    } 
+
+    .custom-toggler.open .icon-bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .custom-toggler.open .icon-bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .custom-toggler.open .icon-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+}
+
+
+.navbar-collapse {
+  display: block !important; 
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+
+.navbar-collapse.open {
+  max-height: 100px; 
+}
+
+.center-menu .nav-main-title {
+  transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+  overflow: hidden;
+  max-height: 84px; 
+}
+
+.center-menu.open .nav-main-title {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+}
+
+.search-bar-wrapper {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    background-color: #353535;
+    margin-top: -76px;
+    transition: 0.3s all;
+
+    &.open {
+        margin-top: 0;
+        transition: 0.3s all;
+    }
+
+    .container {
+        max-width: 633px;
+    }
+}
+
+.form-group-wrapper {
+    display: flex;
+    gap: 15px;
+
+    .btn-solid {
+        min-width: 75px;
+    }
+}
+
+.error-search {
+    // display: none;
+    border: 2px solid red;
+
+    &:focus {
+		border: 2px solid red;
+	}
+}

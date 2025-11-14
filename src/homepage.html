@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <meta name="format-detection" content="telephone=no">
+
+  <title>Modular Gulp Template</title>
+
+  <link rel="icon" href="./assets/images/favicon.ico">
+  <link rel="stylesheet" type="text/css" href="./styles/main.min.css">
+
+  <!--[if lte IE 9]>
+    <link href="stylesheets/non-responsive.css" rel="stylesheet" />
+  <![endif]-->
+
+  <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+  <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+  <![endif]-->
+</head>
+
+<body>
+  <!--[if lt IE 9]>
+    <div id="browser-notification" class="alert alert-danger">
+      <div class="container">
+        We are sorry but it looks like your <a href="http://www.whatbrowser.org/intl/en_us/" target=_blank>browser</a> doesn't support our website features. In order to get the full experience please download a new version of <a title="Download Chrome" href="http://www.google.com/chrome/" target=_blank>Chrome</a>, <a title="Download Safari" href="http://www.apple.com/safari/download/" target=_blank>Safari</a>, <a title="Download Firefox" href="http://www.mozilla.com/firefox/" target=_blank>Firefox</a>, or <a title="Download Internet Explorer" href="http://www.microsoft.com/windows/internet-explorer/default.aspx" target=_blank>Internet Explorer</a>.
+      </div>
+    </div>
+  <![endif]-->
+
+  <header>
+    <nav class="navbar dark-bg">
+      <div class="container">
+        <a href="#" class="navbar-brand">
+          <img src="./assets/images/header-logo.png">
+        </a>
+       
+        <div class="center-menu">
+          <div class="nav-main-title">Certification Verification</div>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+              <li class="nav-item active">
+                <a href="#" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">GRADING</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">CONTACT</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="nav-controls">
+          <div class="search-icon">
+            <img src="./assets/images/search.png">
+          </div>
+          <button class="navbar-toggler navbar-toggler-right custom-toggler" type="button">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+    <div class="search-bar-wrapper">
+      <div class="container">
+        <div class="form-group-wrapper">
+          <input type="text" id="card-search" class="form-control search-bar error-search" placeholder="Search">
+          <button class="btn btn-solid">Search</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-main-title-mobile">
+      <div class="container">
+       Certification Verification
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="404">
+    <div class="container text-center pt-5 mt-5 pb-5 mb-5">
+      <h1>404 not found.</h1>
+      <a href="/">Homepage</a>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="container">
+    <h1 class="text-center">Search ID</h1>
+    <div class="search-bar-wrapper">
+      <div class="container">
+        <div class="form-group-wrapper">
+          <input type="text" id="card-search" class="form-control search-bar error-search" placeholder="Search">
+          <button class="btn btn-solid"><img src="./assets/images/search.png"></button>
+        </div>
+      </div>
+    </div>
+     <div class="content text-center">
+          Verify the validity of your ACG slab here, either scan the qr code on the slab, or search with the verification code below.<br>
+          The verification code can be located below the main grade on the slab.<br>
+          If you have any issues locating your card in the database, please email us at support@alphacardgrading.com.au
+        </div>
+    </div>
+  </section>
+    
+  <section class="card-details">
+    <div class="container">
+
+      <div class="card-image">
+        <div class="title-mobile">HIGH RESOLUTION CARD PHOTOS</div>
+        <div class="description-mobile">Swipe across to see the front and back</div>
+
+        <!-- <img id="product‑img" src="./assets/images/front.png" data-zoom-image="./assets/images/front.png" width="300px"/> -->
+        <div class="cards-wrapper">
+          <div class="item front">
+            <div class="desktop-title">FRONT</div>
+            <div class="image-wrapper">
+              <img src="./assets/images/front.png"
+                  data-zoom-image="./assets/images/front.png"
+                  class="img-fluid xzoom3"
+                  width="350px">
+            </div>
+          </div>
+          <div class="item back">
+            <div class="desktop-title">BACK</div>
+            <div class="image-wrapper">
+              <img src="./assets/images/back.png"
+                  data-zoom-image="./assets/images/back.png"
+                  class="img-fluid xzoom3"
+                  width="350px">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="top-info text-center">
+        <div class="grade">
+          <span class="number">10</span>
+          <span class="text">mint</span>
+        </div>
+
+        <div class="card-id">
+          #0060212654
+        </div>
+
+        <div class="card-title">
+          <h1>CHARIZARD 1999 POKEMON ENGLISH BASE SET 4/102 RARE HOLO</h1>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="bottom-info">
+        <div class="bottom-info-wrapper">
+          <div class="item item-information">
+
+            <div class="table-title">Item Information</div>
+            <table class="card-specs" aria-describedby="card-specs-caption">
+              <tbody>
+                <tr><th scope="row">Name</th><td>Charizard</td></tr>
+                <tr><th scope="row">Year</th><td>1996</td></tr>
+                <tr><th scope="row">Brand</th><td>Pokemon</td></tr>
+                <tr><th scope="row">Language</th><td>English</td></tr>
+                <tr><th scope="row">Set</th><td>Base Set</td></tr>
+                <tr><th scope="row">Card Number</th><td>4/102</td></tr>
+                <tr><th scope="row">Rarity</th><td>Holo Rare</td></tr>
+              </tbody>
+            </table>
+
+          </div>
+          <div class="item card-specs">
+             
+
+            <table class="card-specs" aria-describedby="card-specs-caption">
+              <tbody>
+                <tr><th scope="row">CARD GRADE:</th><td>10 MT</td></tr>
+              </tbody>
+            </table>
+
+            <div class="table-title">SUBGRADES:</div>
+
+             <table class="card-specs" aria-describedby="card-specs-caption">
+              <tbody>
+                <tr><th scope="row">Centering</th><td>9.5</td></tr>
+                <tr><th scope="row">Corners</th><td>10</td></tr>
+                <tr><th scope="row">Edges</th><td>10</td></tr>
+                <tr><th scope="row">Surface</th><td>10</td></tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+      </div>
+
+      <hr>
+
+    </div>
+  </section>
+   
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-menu">
+        <ul>
+          <li><a href="">home</a></li>
+          <li><a href="">grading</a></li>
+          <li><a href="">contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-logo text-center">
+        <a href="#">
+          <img src="./assets/images/logo.png">
+        </a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- build:js scripts/about.min.js -->
+  <script src="./scripts/vendors/jquery.min.js"></script>
+  <script src="./scripts/vendors/popper.min.js"></script>
+  <script src="./scripts/vendors/bootstrap.min.js"></script>
+  <script src="./scripts/core/base.js"></script>
+  <script src="./scripts/vendors/slick.min.js"></script>
+  <script src="./scripts/vendors/jquery.zoom.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/elevatezoom/3.0.8/jquery.elevatezoom.min.js"></script>
+  <script src="./scripts/vendors/xzoom.min.js"></script>
+  <script src="./scripts/modules/theme-module.js"></script>
+  <script src="./scripts/bootstrapper.js"></script>
+
+  <!-- endbuild -->
+
+  <!--[if lte IE 9]>
+    <script src="javascripts/non-responsive.js"></script>
+  <![endif]-->
+</body>
+
+</html>
+
+
+<head>
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LecvdkrAAAAANfU-ExXgihI7D3THjmzcKTrmTZx"></script>
+  <!-- Your code -->
+</head>
+
+<script>
+  function onClick(e) {
+    e.preventDefault();
+    grecaptcha.enterprise.ready(async () => {
+      const token = await grecaptcha.enterprise.execute('6LecvdkrAAAAANfU-ExXgihI7D3THjmzcKTrmTZx', {action: 'LOGIN'});
+    });
+  }
+</script>
+
+6LecvdkrAAAAANfU-ExXgihI7D3THjmzcKTrmTZx
+
+
+6LfMk5krAAAAAFdKISutB1xONzN-6iiHVSrByQXA
+6LfMk5krAAAAAAPtvKyrITbVB6rOIAYksRh2woI1
+
+
+
+
+
+// === Make products non-taxable for guest and retail users ===
+add_filter('woocommerce_product_is_taxable', 'set_product_taxability_by_user_role_or_guest', 50, 2);
+function set_product_taxability_by_user_role_or_guest($taxable, $product) {
+	if ( is_admin() ) return $taxable;
+
+	// Guest = not taxable
+	if ( ! is_user_logged_in() ) {
+		return false;
+	}
+
+	$user = wp_get_current_user();
+
+	// Wholesale = taxable
+	if ( in_array('wcwp_wholesale', (array) $user->roles, true) ) {
+		return true;
+	}
+
+	// Retail / members = not taxable
+	return false;
+}
+
+
+
+// === Catalog display: guests see tax-inclusive (like retail) ===
+add_filter('woocommerce_tax_display_shop', 'catalog_tax_display_by_user_role_or_guest', 100);
+function catalog_tax_display_by_user_role_or_guest($display) {
+	if ( is_admin() ) return $display;
+
+	if ( ! is_user_logged_in() ) {
+		return 'incl'; // Guests see tax-inclusive
+	}
+
+	$user = wp_get_current_user();
+	return in_array('wcwp_wholesale', (array) $user->roles, true) ? 'excl' : 'incl';
+}
+
+// === Cart/checkout display: guests see tax-inclusive ===
+add_filter('option_woocommerce_tax_display_cart', 'cart_tax_display_by_user_role_or_guest', 100);
+function cart_tax_display_by_user_role_or_guest($value) {
+	if ( is_admin() ) return $value;
+
+	if ( ! is_user_logged_in() ) {
+		return 'incl'; // Guests see final price only
+	}
+
+	$user = wp_get_current_user();
+	return in_array('wcwp_wholesale', (array) $user->roles, true) ? 'excl' : 'incl';
+}
+
+// === Cart Tax Class: apply only for wholesale ===
+add_filter('woocommerce_cart_item_tax_class', 'assign_tax_class_for_wholesale_only', 50, 2);
+function assign_tax_class_for_wholesale_only($tax_class, $cart_item) {
+	$user = wp_get_current_user();
+
+	// Wholesale = WET + GST
+	if ( in_array('wcwp_wholesale', (array) $user->roles, true) ) {
+		return 'standard';
+	}
+
+	// Guest or retail = no tax class (non-taxable)
+	return '';
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+<?php
+/*
+Plugin Name: Card Centering Tool
+Description: Adds the card centering tool meta box (auto-detect & manual).
+Version: 1.1
+Author: Vincent Flores
+*/
+
+if (!defined('ABSPATH')) exit;
+
+// =============================
+// Add Meta Box
+// =============================
+add_action('add_meta_boxes', function () {
+  add_meta_box(
+    'card_centering_tool',
+    __('Card Centering Tool', 'card-center'),
+    function () {
+?>
+<div id="cct-wrap">
+  <div class="cct-head">
+    <p>Click the button to start the <strong>Centering Tool</strong>.</p>
+    <label style="display: none;">
+      <input type="checkbox" id="cct-auto-detect">
+      Auto Detection (Edge Finder)
+    </label>
+  </div>
+
+  <div id="cct-controls" style="margin-bottom:10px;">
+    <button id="cct-start-btn" class="button button-primary" type="button">Start</button>
+  </div>
+
+  <div id="cct-container" style="display:none; margin-top:20px;">
+    <div class="cct-wrapper">
+      <!-- FRONT -->
+      <div class="cct-side">
+        <h3>Front</h3>
+        <canvas id="cct-canvas-front" style="display:none;"></canvas>
+        <div id="cct-measure-front" class="cct-measure">
+          <img id="cct-img-front" alt="Front card">
+          <div id="cct-line-outside-left"  class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-left"   class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-right"  class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-outside-right" class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-outside-top"    class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-top"     class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-bottom"  class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+          <div id="cct-line-outside-bottom" class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+        </div>
+        <div id="cct-results-front"></div>
+        <div id="cct-grade-front"></div>
+      </div>
+
+      <!-- BACK -->
+      <div class="cct-side">
+        <h3>Back</h3>
+        <canvas id="cct-canvas-back" style="display:none;"></canvas>
+        <div id="cct-measure-back" class="cct-measure">
+          <img id="cct-img-back" alt="Back card">
+          <div id="cct-line-outside-left"  class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-left"   class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-right"  class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-outside-right" class="cct-line cct-vertical"><div class="cct-handle"></div></div>
+          <div id="cct-line-outside-top"    class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-top"     class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+          <div id="cct-line-inside-bottom"  class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+          <div id="cct-line-outside-bottom" class="cct-line cct-horizontal"><div class="cct-handle"></div></div>
+        </div>
+        <div id="cct-results-back"></div>
+        <div id="cct-grade-back"></div>
+      </div>
+    </div>
+
+    <div id="cct-final-grade"></div>
+    <div class="cct-result-section">
+      <div id="cct-show-result" class="button button-primary">Insert Grade</div>
+    </div>
+  </div>
+</div>
+
+<script>
+jQuery(document).ready(function($){
+  const container = $('#cct-container');
+  const startBtn  = $('#cct-start-btn');
+
+  startBtn.on('click', function(e){
+    e.preventDefault();
+    const images = document.querySelectorAll('.acf-image-uploader.has-value .image-wrap img');
+    const srcValues = Array.from(images)
+      .map(img => img.getAttribute('src'))
+      .filter(src => src && src.includes('/uploads/'));
+
+    if (srcValues.length < 2) {
+      alert('Front and Back images not found in ACF fields.');
+      container.hide();
+      return;
+    }
+
+    $('#cct-img-front').attr('src', srcValues[0]);
+    $('#cct-img-back').attr('src', srcValues[1]);
+    container.show();
+
+    setupSide('front');
+    setupSide('back');
+  });
+
+  function setupSide(prefix) {
+    const img = document.getElementById('cct-img-' + prefix);
+    const area = document.getElementById('cct-measure-' + prefix);
+    const canvas = document.getElementById('cct-canvas-' + prefix);
+    const ctx = canvas.getContext('2d');
+    const results = document.getElementById('cct-results-' + prefix);
+    const gradeBox = document.getElementById('cct-grade-' + prefix);
+    const autoDetect = document.getElementById('cct-auto-detect');
+
+    const lines = {};
+    ["outside-left","inside-left","inside-right","outside-right","outside-top","inside-top","inside-bottom","outside-bottom"]
+      .forEach(id => lines[id] = area.querySelector("#cct-line-" + id));
+
+    img.onload = () => {
+      area.style.width = img.width + "px";
+      area.style.height = img.height + "px";
+      if (autoDetect.checked) {
+        runEdgeDetection(img, area, lines, results, gradeBox, prefix, canvas, ctx);
+      } else {
+        setDefault50(lines, img, results, gradeBox, prefix);
+      }
+      enableDragging(area, lines, img, gradeBox, prefix);
+    };
+  }
+
+  /* === Manual Drag === */
+  function enableDragging(area, lines, img, gradeBox, prefix) {
+    area.querySelectorAll('.cct-line .cct-handle').forEach(h => {
+      h.addEventListener('mousedown', e => {
+        const target = e.target.parentElement;
+        const rect = area.getBoundingClientRect();
+
+        function move(ev) {
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          if (target.classList.contains('cct-vertical')) {
+            target.style.left = Math.max(0, Math.min(x, img.width)) + "px";
+          } else {
+            target.style.top = Math.max(0, Math.min(y, img.height)) + "px";
+          }
+          const centerData = updatePercentages(lines);
+          const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+          gradeBox.innerHTML =
+            `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+             Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+             Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+             <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+          window[`${prefix}Grade`] = avgGrade;
+          calculateFinalGrade();
+        }
+
+        function up(){document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);}
+        document.addEventListener('mousemove', move);
+        document.addEventListener('mouseup', up);
+      });
+    });
+  }
+
+  /* === Default Lines if Auto OFF === */
+  function setDefault50(lines, img, results, gradeBox, prefix) {
+    const w = img.width, h = img.height;
+    const insetX = Math.round(w * 0.035);
+    const insetY = Math.round(h * 0.035);
+
+    setLine(lines["outside-left"], 0, "x");
+    setLine(lines["outside-right"], w, "x");
+    setLine(lines["outside-top"], 0, "y");
+    setLine(lines["outside-bottom"], h, "y");
+
+    setLine(lines["inside-left"], insetX, "x");
+    setLine(lines["inside-right"], w - insetX, "x");
+    setLine(lines["inside-top"], insetY, "y");
+    setLine(lines["inside-bottom"], h - insetY, "y");
+
+    const centerData = updatePercentages(lines);
+    const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+    gradeBox.innerHTML =
+      `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+       Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+       Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+       <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+    window[`${prefix}Grade`] = avgGrade;
+    calculateFinalGrade();
+  }
+
+  /* === Auto Detection via Workers === */
+  function runEdgeDetection(imgEl, area, lines, results, gradeBox, prefix, canvas, ctx) {
+    const w=imgEl.width,h=imgEl.height;
+    canvas.width=w;canvas.height=h;
+    ctx.drawImage(imgEl,0,0,w,h);
+    const imageData=ctx.getImageData(0,0,w,h);
+    const base='<?php echo plugin_dir_url(__FILE__); ?>scripts/vendors/';
+    const blurWorker=new Worker(base+'worker.image-blur.js');
+    const edgeWorker=new Worker(base+'worker.edge-finder.js');
+    results.textContent='Processing image...';
+    blurWorker.onmessage=e=>{
+      if(e.data.status==='success')edgeWorker.postMessage({blurredData:e.data.value});
+      else results.textContent='Blur failed.';
+    };
+    edgeWorker.onmessage=e=>{
+      if(e.data.status==='success'){
+        results.textContent='';
+        const edges=e.data.edges;
+        setLine(lines["outside-left"],edges.left.outside,"x");
+        setLine(lines["inside-left"],edges.left.inside,"x");
+        setLine(lines["inside-right"],edges.right.inside,"x");
+        setLine(lines["outside-right"],edges.right.outside,"x");
+        setLine(lines["outside-top"],edges.top.outside,"y");
+        setLine(lines["inside-top"],edges.top.inside,"y");
+        setLine(lines["inside-bottom"],edges.bottom.inside,"y");
+        setLine(lines["outside-bottom"],edges.bottom.outside,"y");
+        const centerData=updatePercentages(lines);
+        const {lrGrade,tbGrade,avgGrade}=calculateAveragedGrade(centerData);
+        gradeBox.innerHTML =
+          `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+           Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+           Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+           <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+        window[prefix+"Grade"]=avgGrade;
+        calculateFinalGrade();
+      } else results.textContent='Edge detection failed.';
+    };
+    blurWorker.postMessage({blurRadius:2,dimensions:{width:w,height:h},imageData});
+  }
+
+  /* === Helpers === */
+  function setLine(line,pos,axis){if(!line||pos==null)return;if(axis==="x")line.style.left=pos+"px";else line.style.top=pos+"px";}
+  function updatePercentages(lines){const ol=parseInt(lines["outside-left"].style.left),il=parseInt(lines["inside-left"].style.left),ir=parseInt(lines["inside-right"].style.left),orr=parseInt(lines["outside-right"].style.left),ot=parseInt(lines["outside-top"].style.top),it=parseInt(lines["inside-top"].style.top),ib=parseInt(lines["inside-bottom"].style.top),ob=parseInt(lines["outside-bottom"].style.top);const L=il-ol,R=orr-ir,T=it-ot,B=ob-ib;const pctL=Math.round((L/(L+R))*100),pctR=100-pctL,pctT=Math.round((T/(T+B))*100),pctB=100-pctT;return{pctL,pctR,pctT,pctB};}
+  function calculateAxisGrade(pct){const diff=Math.abs(50-pct);if(diff<=1)return 10;else if(diff<=2.5)return 9.5;else if(diff<=5)return 9;else if(diff<=7.5)return 8.5;else if(diff<=10)return 8;else if(diff<=12.5)return 7.5;else if(diff<=15)return 7;else if(diff<=17.5)return 6.5;else if(diff<=20)return 6;else if(diff<=22.5)return 5.5;else return"Miscut";}
+  function calculateAveragedGrade(data){const lrGrade=calculateAxisGrade(data.pctL);const tbGrade=calculateAxisGrade(data.pctT);if(lrGrade==="Miscut"||tbGrade==="Miscut")return{lrGrade,tbGrade,avgGrade:"Miscut"};let avg=(lrGrade+tbGrade)/2;avg=Math.floor(avg*2)/2;return{lrGrade,tbGrade,avgGrade:avg};}
+  function calculateFinalGrade(){const f=window.frontGrade,b=window.backGrade,finalBox=document.getElementById('cct-final-grade');if(!f||!b)return;if(f==="Miscut"||b==="Miscut"){finalBox.textContent="Final Centering Grade: Miscut";window.finalGrade="Miscut";return;}let avg=(f+b)/2;avg=Math.floor(avg*2)/2;finalBox.textContent="Final Centering Grade: "+avg;window.finalGrade=avg;}
+
+  /* === Insert Grade into ACF Field === */
+
+  $('#cct-show-result').on('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+
+    const finalGrade = String(window.finalGrade || '').trim();
+    if (!finalGrade) {
+      alert('No final grade calculated yet.');
+      return;
+    }
+
+    // Loop through repeater rows
+    let updated = false;
+    $('.acf-row').each(function(){
+      const $row = $(this);
+      const title = $row.find('input[type="text"]').first().val()?.trim();
+
+      if (title && title.toLowerCase() === 'centering') {
+        const $select = $row.find('select').first();
+
+        if ($select.length && $select.find(`option[value="${finalGrade}"]`).length) {
+          $select.val(finalGrade).trigger('change.select2');
+          updated = true;
+         }
+      }
+    });
+
+    if (!updated) {
+      alert('Could not find the "Centering" row to update.');
+    }
+  });
+
+
+
+
+});
+</script>
+
+<?php
+    },
+    'page',
+    'advanced',
+    'high'
+  );
+});
+
+// =============================
+// Enqueue Styles
+// =============================
+add_action('admin_enqueue_scripts', function ($hook) {
+  if ($hook === 'post.php' || $hook === 'post-new.php') {
+    wp_enqueue_style(
+      'card-centering-tool',
+      plugin_dir_url(__FILE__) . 'admin/card-tool.css',
+      [],
+      '1.1'
+    );
+  }
+});
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>EdgeGrading Dual-Side Centering + Axis-Averaged Grading</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 20px; background:#111; color:#eee; }
+    .wrapper { display: flex; justify-content: center; gap: 60px; margin-top: 20px; }
+    .side { text-align: center; }
+    #measurement-area-front, #measurement-area-back { position: relative; display: inline-block; border: 1px solid #444; }
+    img { max-width: 700px; display: block; }
+
+    .line { position: absolute; background: transparent; }
+    #measurement-area-front .outside, #measurement-area-back .outside { border-color: #ec008c; }
+    #measurement-area-front .inside,  #measurement-area-back .inside  { border-color: #23ffd3; }
+
+    #line-outside-left, #line-inside-left   { top:0; bottom:0; width:0;  border-left: 1px dashed #ec008c; }
+    #line-outside-right,#line-inside-right  { top:0; bottom:0; width:0;  border-right:1px dashed #23ffd3; }
+    #line-outside-top,  #line-inside-top    { left:0; right:0; height:0; border-top:    1px dashed #ec008c; }
+    #line-outside-bottom,#line-inside-bottom{ left:0; right:0; height:0; border-bottom: 1px dashed #23ffd3; }
+
+    .handle { width:12px; height:12px; background:rgba(0,0,0,.6);
+      border-radius:50%; position:absolute; cursor:grab; pointer-events:auto; }
+    .vertical .handle   { top:50%; left:-6px; transform:translateY(-50%); }
+    .horizontal .handle { left:50%; top:-6px; transform:translateX(-50%); }
+
+    #results-front, #results-back { margin-top:14px; font-size:16px; }
+    #final-grade { margin-top: 20px; font-size:20px; font-weight:bold; color:#0ff; }
+
+    .result-section { margin-top: 40px; text-align: center; }
+    #grade-result { 
+      background: #000; color: #0ff; border: 2px solid #0ff; padding: 10px;
+      font-size: 20px; width: 160px; text-align: center;
+    }
+    #show-result-btn {
+      background: #0ff; color: #000; border: none; padding: 10px 20px;
+      font-size: 18px; font-weight: bold; cursor: pointer; margin-left: 10px;
+    }
+    #show-result-btn:hover { background: #00cccc; }
+  </style>
+</head>
+<body>
+
+<h2>EdgeGrading Dual-Side Centering + Axis-Averaged Grading</h2>
+<label style="color:#0ff;font-weight:bold;">
+  <input type="checkbox" id="auto-detect" checked>
+  Auto Detection (Edge Finder)
+</label>
+<div class="wrapper">
+  <!-- FRONT SIDE -->
+  <div class="side">
+    <h3>Front</h3>
+    <input type="file" id="upload-front" accept="image/*"><br><br>
+    <canvas id="canvas-front" style="display:none;"></canvas>
+
+    <div id="measurement-area-front">
+      <img id="source-img-front" alt="Front card">
+      <div id="line-outside-left"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-left"   class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-right"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-right" class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-top"    class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-top"     class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-bottom"  class="line horizontal"><div class="handle"></div></div>
+      <div id="line-outside-bottom" class="line horizontal"><div class="handle"></div></div>
+    </div>
+
+    <div id="results-front">Upload the front image.</div>
+    <div id="grade-front"></div>
+  </div>
+
+  <!-- BACK SIDE -->
+  <div class="side">
+    <h3>Back</h3>
+    <input type="file" id="upload-back" accept="image/*"><br><br>
+    <canvas id="canvas-back" style="display:none;"></canvas>
+
+    <div id="measurement-area-back">
+      <img id="source-img-back" alt="Back card">
+      <div id="line-outside-left"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-left"   class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-right"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-right" class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-top"    class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-top"     class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-bottom"  class="line horizontal"><div class="handle"></div></div>
+      <div id="line-outside-bottom" class="line horizontal"><div class="handle"></div></div>
+    </div>
+
+    <div id="results-back">Upload the back image.</div>
+    <div id="grade-back"></div>
+  </div>
+</div>
+
+<div id="final-grade"></div>
+
+<div class="result-section">
+  <input type="text" id="grade-result" readonly placeholder="Final Grade">
+  <button id="show-result-btn">Show Result</button>
+</div>
+
+<script>
+function setupSide(prefix) {
+  const upload = document.getElementById(`upload-${prefix}`);
+  const img = document.getElementById(`source-img-${prefix}`);
+  const area = document.getElementById(`measurement-area-${prefix}`);
+  const canvas = document.getElementById(`canvas-${prefix}`);
+  const ctx = canvas.getContext('2d');
+  const results = document.getElementById(`results-${prefix}`);
+  const gradeBox = document.getElementById(`grade-${prefix}`);
+  const autoDetect = document.getElementById('auto-detect');
+
+  const lines = {};
+  ["outside-left","inside-left","inside-right","outside-right",
+   "outside-top","inside-top","inside-bottom","outside-bottom"]
+   .forEach(id => lines[id] = area.querySelector("#line-"+id));
+
+  upload.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      img.src = ev.target.result;
+      img.onload = () => {
+        area.style.width = img.width + "px";
+        area.style.height = img.height + "px";
+        if (autoDetect.checked) {
+          runEdgeDetection(img, area, lines, results, gradeBox, prefix, canvas, ctx);
+        } else {
+          setDefault50(lines, img, results, gradeBox, prefix);
+        }
+      };
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // === Dragging lines ===
+  area.querySelectorAll('.line .handle').forEach(h => {
+    h.addEventListener('mousedown', e => {
+      const target = e.target.parentElement;
+      const rect = area.getBoundingClientRect();
+      function move(ev) {
+        const x = ev.clientX - rect.left;
+        const y = ev.clientY - rect.top;
+        if (target.classList.contains('vertical')) {
+          target.style.left = Math.max(0, Math.min(x, img.width)) + "px";
+        } else {
+          target.style.top = Math.max(0, Math.min(y, img.height)) + "px";
+        }
+        const centerData = updatePercentages(lines);
+        const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+        gradeBox.innerHTML = `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+                              Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+                              Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+                              <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+        window[`${prefix}Grade`] = avgGrade;
+        calculateFinalGrade();
+      }
+      function up(){document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);}
+      document.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', up);
+    });
+  });
+}
+
+/* ---------- FIXED Default (Auto OFF) Lines ---------- */
+function setDefault50(lines, img, results, gradeBox, prefix) {
+  const w = img.width, h = img.height;
+  const insetX = Math.round(w * 0.035);
+  const insetY = Math.round(h * 0.035);
+
+  // outer edges
+  setLine(lines["outside-left"], 0, "x");
+  setLine(lines["outside-right"], w, "x");
+  setLine(lines["outside-top"], 0, "y");
+  setLine(lines["outside-bottom"], h, "y");
+
+  // inner borders symmetric (visual 50/50)
+  setLine(lines["inside-left"], insetX, "x");
+  setLine(lines["inside-right"], w - insetX, "x");
+  setLine(lines["inside-top"], insetY, "y");
+  setLine(lines["inside-bottom"], h - insetY, "y");
+
+  const centerData = updatePercentages(lines);
+  const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+  gradeBox.innerHTML = `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+                        Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+                        Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+                        <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+  window[`${prefix}Grade`] = avgGrade;
+  calculateFinalGrade();
+}
+
+function runEdgeDetection(imgEl, area, lines, results, gradeBox, prefix, canvas, ctx) {
+  const w = imgEl.width, h = imgEl.height;
+  canvas.width = w; canvas.height = h;
+  ctx.drawImage(imgEl, 0, 0, w, h);
+
+  const imageData = ctx.getImageData(0, 0, w, h);
+  const blurWorker = new Worker('./scripts/vendors/worker.image-blur.js');
+  const edgeWorker = new Worker('./scripts/vendors/worker.edge-finder.js');
+  results.textContent = 'Processing image...';
+
+  blurWorker.onmessage = e => {
+    if (e.data.status === 'success') edgeWorker.postMessage({ blurredData: e.data.value });
+    else results.textContent = 'Blur failed.';
+  };
+
+  edgeWorker.onmessage = e => {
+    if (e.data.status === 'success') {
+      results.textContent = '';
+      const edges = e.data.edges;
+      setLine(lines["outside-left"],  edges.left.outside,  "x");
+      setLine(lines["inside-left"],   edges.left.inside,   "x");
+      setLine(lines["inside-right"],  edges.right.inside,  "x");
+      setLine(lines["outside-right"], edges.right.outside, "x");
+      setLine(lines["outside-top"],   edges.top.outside,   "y");
+      setLine(lines["inside-top"],    edges.top.inside,    "y");
+      setLine(lines["inside-bottom"], edges.bottom.inside, "y");
+      setLine(lines["outside-bottom"],edges.bottom.outside,"y");
+
+      const centerData = updatePercentages(lines);
+      const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+      gradeBox.innerHTML = `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+                            Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+                            Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+                            <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+      window[`${prefix}Grade`] = avgGrade;
+      calculateFinalGrade();
+    } else results.textContent = 'Edge detection failed.';
+  };
+
+  blurWorker.postMessage({
+    blurRadius: 2,
+    dimensions: { width: w, height: h },
+    imageData
+  });
+}
+
+function setLine(line,pos,axis){if(!line||pos==null)return;if(axis==="x")line.style.left=pos+"px";else line.style.top=pos+"px";}
+function updatePercentages(lines) {
+  const ol=parseInt(lines["outside-left"].style.left), il=parseInt(lines["inside-left"].style.left);
+  const ir=parseInt(lines["inside-right"].style.left), orr=parseInt(lines["outside-right"].style.left);
+  const ot=parseInt(lines["outside-top"].style.top), it=parseInt(lines["inside-top"].style.top);
+  const ib=parseInt(lines["inside-bottom"].style.top), ob=parseInt(lines["outside-bottom"].style.top);
+  const L=il-ol,R=orr-ir,T=it-ot,B=ob-ib;
+  const pctL=Math.round((L/(L+R))*100),pctR=100-pctL,pctT=Math.round((T/(T+B))*100),pctB=100-pctT;
+  return {pctL,pctR,pctT,pctB};
+}
+function calculateAxisGrade(pct){const diff=Math.abs(50-pct);if(diff<=1)return 10;else if(diff<=2.5)return 9.5;else if(diff<=5)return 9;else if(diff<=7.5)return 8.5;else if(diff<=10)return 8;else if(diff<=12.5)return 7.5;else if(diff<=15)return 7;else if(diff<=17.5)return 6.5;else if(diff<=20)return 6;else if(diff<=22.5)return 5.5;else return"Miscut";}
+function calculateAveragedGrade(data){const lrGrade=calculateAxisGrade(data.pctL);const tbGrade=calculateAxisGrade(data.pctT);if(lrGrade==="Miscut"||tbGrade==="Miscut")return{lrGrade,tbGrade,avgGrade:"Miscut"};let avg=(lrGrade+tbGrade)/2;avg=Math.floor(avg*2)/2;return{lrGrade,tbGrade,avgGrade:avg};}
+function calculateFinalGrade(){const f=window.frontGrade,b=window.backGrade,finalBox=document.getElementById('final-grade');if(!f||!b)return;if(f==="Miscut"||b==="Miscut"){finalBox.textContent="Final Grade: Miscut";window.finalGrade="Miscut";return;}let avg=(f+b)/2;avg=Math.floor(avg*2)/2;finalBox.textContent=`Final Grade: ${avg}`;window.finalGrade=avg;}
+document.getElementById('show-result-btn').addEventListener('click',()=>{document.getElementById('grade-result').value=window.finalGrade||"N/A";});
+setupSide("front");
+setupSide("back");
+</script>
+
+</body>
+</html>
+
+
+

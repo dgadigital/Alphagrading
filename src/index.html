@@ -1,0 +1,366 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>EdgeGrading Dual-Side Centering + Axis-Averaged Grading</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 20px; background:#111; color:#eee; }
+    .wrapper { display: flex; justify-content: center; gap: 60px; margin-top: 20px; }
+    .side { text-align: center; }
+    #measurement-area-front, #measurement-area-back { position: relative; display: inline-block; border: 1px solid #444; }
+    img { max-width: 700px; display: block; }
+
+    .line { position: absolute; background: transparent; }
+    #measurement-area-front .outside, #measurement-area-back .outside { border-color: #ec008c; }
+    #measurement-area-front .inside,  #measurement-area-back .inside  { border-color: #23ffd3; }
+
+    #line-outside-left, #line-inside-left   { top:0; bottom:0; width:0;  border-left: 1px dashed #ec008c; }
+    #line-outside-right,#line-inside-right  { top:0; bottom:0; width:0;  border-right:1px dashed #23ffd3; }
+    #line-outside-top,  #line-inside-top    { left:0; right:0; height:0; border-top:    1px dashed #ec008c; }
+    #line-outside-bottom,#line-inside-bottom{ left:0; right:0; height:0; border-bottom: 1px dashed #23ffd3; }
+
+    .handle { width:12px; height:12px; background:rgba(0,0,0,.6);
+      border-radius:50%; position:absolute; cursor:grab; pointer-events:auto; }
+    .vertical .handle   { top:50%; left:-6px; transform:translateY(-50%); }
+    .horizontal .handle { left:50%; top:-6px; transform:translateX(-50%); }
+
+    #results-front, #results-back { margin-top:14px; font-size:16px; }
+    #final-grade { margin-top: 20px; font-size:20px; font-weight:bold; color:#0ff; }
+
+    .result-section { margin-top: 40px; text-align: center; }
+    #grade-result { 
+      background: #000; color: #0ff; border: 2px solid #0ff; padding: 10px;
+      font-size: 20px; width: 160px; text-align: center;
+    }
+    #show-result-btn {
+      background: #0ff; color: #000; border: none; padding: 10px 20px;
+      font-size: 18px; font-weight: bold; cursor: pointer; margin-left: 10px;
+    }
+    #show-result-btn:hover { background: #00cccc; }
+  </style>
+</head>
+<body>
+
+<h2>EdgeGrading Dual-Side Centering + Axis-Averaged Grading</h2>
+<label style="color:#0ff;font-weight:bold;">
+  <input type="checkbox" id="auto-detect" checked>
+  Auto Detection (Edge Finder)
+</label>
+<div class="wrapper">
+  <!-- FRONT SIDE -->
+  <div class="side">
+    <h3>Front</h3>
+    <input type="file" id="upload-front" accept="image/*"><br><br>
+    <canvas id="canvas-front" style="display:none;"></canvas>
+
+    <div id="measurement-area-front">
+      <img id="source-img-front" alt="Front card">
+      <div id="line-outside-left"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-left"   class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-right"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-right" class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-top"    class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-top"     class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-bottom"  class="line horizontal"><div class="handle"></div></div>
+      <div id="line-outside-bottom" class="line horizontal"><div class="handle"></div></div>
+    </div>
+
+    <div id="results-front">Upload the front image.</div>
+    <div id="grade-front"></div>
+  </div>
+
+  <!-- BACK SIDE -->
+  <div class="side">
+    <h3>Back</h3>
+    <input type="file" id="upload-back" accept="image/*"><br><br>
+    <canvas id="canvas-back" style="display:none;"></canvas>
+
+    <div id="measurement-area-back">
+      <img id="source-img-back" alt="Back card">
+      <div id="line-outside-left"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-left"   class="line vertical"><div class="handle"></div></div>
+      <div id="line-inside-right"  class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-right" class="line vertical"><div class="handle"></div></div>
+      <div id="line-outside-top"    class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-top"     class="line horizontal"><div class="handle"></div></div>
+      <div id="line-inside-bottom"  class="line horizontal"><div class="handle"></div></div>
+      <div id="line-outside-bottom" class="line horizontal"><div class="handle"></div></div>
+    </div>
+
+    <div id="results-back">Upload the back image.</div>
+    <div id="grade-back"></div>
+  </div>
+</div>
+
+<div id="final-grade"></div>
+
+<div class="result-section">
+  <input type="text" id="grade-result" readonly placeholder="Final Grade">
+  <button id="show-result-btn">Show Result</button>
+</div>
+
+<script>
+function setupSide(prefix) {
+  const upload = document.getElementById(`upload-${prefix}`);
+  const img = document.getElementById(`source-img-${prefix}`);
+  const area = document.getElementById(`measurement-area-${prefix}`);
+  const canvas = document.getElementById(`canvas-${prefix}`);
+  const ctx = canvas.getContext('2d');
+  const results = document.getElementById(`results-${prefix}`);
+  const gradeBox = document.getElementById(`grade-${prefix}`);
+  const autoDetect = document.getElementById('auto-detect');
+
+  const lines = {};
+  ["outside-left","inside-left","inside-right","outside-right",
+   "outside-top","inside-top","inside-bottom","outside-bottom"]
+   .forEach(id => lines[id] = area.querySelector("#line-"+id));
+
+  function resetLinesAndUI() {
+    results.textContent = "";
+    gradeBox.innerHTML = "";
+    Object.values(lines).forEach(el => { el.style.left = ""; el.style.top = ""; });
+  }
+
+  upload.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    resetLinesAndUI();
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      img.onload = () => {
+        // Use displayed size (CSS pixels)
+        const w = img.clientWidth;
+        const h = img.clientHeight;
+
+        // Lock area to displayed image size for correct absolute positioning
+        area.style.width = w + "px";
+        area.style.height = h + "px";
+
+        if (autoDetect.checked) {
+          runEdgeDetection(img, area, lines, results, gradeBox, prefix, canvas, ctx);
+        } else {
+          setDefault50(lines, img, results, gradeBox, prefix);
+        }
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Dragging (uses displayed coords)
+  area.querySelectorAll('.line .handle').forEach(h => {
+    h.addEventListener('mousedown', e => {
+      const target = e.target.parentElement;
+      const rect = area.getBoundingClientRect();
+      function move(ev) {
+        const x = ev.clientX - rect.left;
+        const y = ev.clientY - rect.top;
+        if (target.classList.contains('vertical')) {
+          target.style.left = Math.max(0, Math.min(x, area.clientWidth)) + "px";
+        } else {
+          target.style.top = Math.max(0, Math.min(y, area.clientHeight)) + "px";
+        }
+        const centerData = updatePercentages(lines);
+        const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+        gradeBox.innerHTML = `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+                              Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+                              Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+                              <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+        window[`${prefix}Grade`] = avgGrade;
+        calculateFinalGrade();
+      }
+      function up(){document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);}
+      document.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', up);
+    });
+  });
+}
+
+
+
+/* ---------- FIXED Default (Auto OFF) Lines ---------- */
+function setDefault50(lines, img, results, gradeBox, prefix) {
+  const w = img.width, h = img.height;
+  const insetX = Math.round(w * 0.035);
+  const insetY = Math.round(h * 0.035);
+
+  // outer edges
+  setLine(lines["outside-left"], 0, "x");
+  setLine(lines["outside-right"], w, "x");
+  setLine(lines["outside-top"], 0, "y");
+  setLine(lines["outside-bottom"], h, "y");
+
+  // inner borders symmetric (visual 50/50)
+  setLine(lines["inside-left"], insetX, "x");
+  setLine(lines["inside-right"], w - insetX, "x");
+  setLine(lines["inside-top"], insetY, "y");
+  setLine(lines["inside-bottom"], h - insetY, "y");
+
+  const centerData = updatePercentages(lines);
+  const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+  gradeBox.innerHTML = `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+                        Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+                        Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+                        <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+  window[`${prefix}Grade`] = avgGrade;
+  calculateFinalGrade();
+}
+
+function runEdgeDetection(imgEl, area, lines, results, gradeBox, prefix, canvas, ctx) {
+  // Always use displayed size to match overlay coordinates
+  const dispW = area.clientWidth;   // equals img.clientWidth
+  const dispH = area.clientHeight;  // equals img.clientHeight
+
+  // Build an offscreen padded canvas (workers see padding; UI does not change)
+  const pad = 12;
+  const workW = dispW + pad * 2;
+  const workH = dispH + pad * 2;
+
+  const off = document.createElement('canvas');
+  off.width = workW;
+  off.height = workH;
+  const octx = off.getContext('2d');
+
+  // Draw white border + the *displayed* image
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, workW, workH);
+  // Draw the displayed image pixels by sampling from the <img>
+  // Use drawImage with source = rendered size to avoid natural/display mismatch
+  // First, draw the DOM <img> onto an intermediate canvas at displayed size
+  const snap = document.createElement('canvas');
+  snap.width = dispW;
+  snap.height = dispH;
+  const sctx = snap.getContext('2d');
+  sctx.drawImage(imgEl, 0, 0, dispW, dispH);
+
+  // Now place that into the padded canvas
+  octx.drawImage(snap, pad, pad);
+
+  // Kick workers with padded ImageData
+  const imageData = octx.getImageData(0, 0, workW, workH);
+  const blurWorker = new Worker('./scripts/vendors/worker.image-blur.js');
+  const edgeWorker = new Worker('./scripts/vendors/worker.edge-finder.js');
+  results.textContent = 'Processing image...';
+
+  blurWorker.onmessage = (e) => {
+    if (e.data.status === 'success') {
+      edgeWorker.postMessage({ blurredData: e.data.value });
+    } else {
+      results.textContent = 'Blur failed.';
+      try { blurWorker.terminate(); } catch {}
+    }
+  };
+
+  edgeWorker.onmessage = (e) => {
+    try { blurWorker.terminate(); } catch {}
+    try { edgeWorker.terminate(); } catch {}
+
+    if (e.data.status !== 'success' || !e.data.edges) {
+      results.textContent = 'Edge detection failed.';
+      // Fallback to 50/50 so UI remains usable
+      setDefault50(lines, { width: dispW, height: dispH }, results, gradeBox, prefix);
+      return;
+    }
+
+    results.textContent = '';
+    const edges = e.data.edges;
+
+    // Translate worker coords (padded) -> displayed coords
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const X = (x) => clamp(x - pad, 0, dispW);
+    const Y = (y) => clamp(y - pad, 0, dispH);
+
+    setLine(lines["outside-left"],   X(edges.left.outside),   "x");
+    setLine(lines["inside-left"],    X(edges.left.inside),    "x");
+    setLine(lines["inside-right"],   X(edges.right.inside),   "x");
+    setLine(lines["outside-right"],  X(edges.right.outside),  "x");
+    setLine(lines["outside-top"],    Y(edges.top.outside),    "y");
+    setLine(lines["inside-top"],     Y(edges.top.inside),     "y");
+    setLine(lines["inside-bottom"],  Y(edges.bottom.inside),  "y");
+    setLine(lines["outside-bottom"], Y(edges.bottom.outside) - -3, "y");
+
+    const centerData = updatePercentages(lines);
+    const { lrGrade, tbGrade, avgGrade } = calculateAveragedGrade(centerData);
+    gradeBox.innerHTML = `Left/Right: ${centerData.pctL}% / ${centerData.pctR}% - ${lrGrade}<br>
+                          Top/Bottom: ${centerData.pctT}% / ${centerData.pctB}% - ${tbGrade}<br>
+                          Formula: (${lrGrade} + ${tbGrade}) / 2 = ${avgGrade}<br>
+                          <b>${prefix.toUpperCase()} Grade: ${avgGrade}</b>`;
+    window[`${prefix}Grade`] = avgGrade;
+    calculateFinalGrade();
+  };
+
+  // Start blur
+  blurWorker.postMessage({
+    blurRadius: 3,
+    dimensions: { width: workW, height: workH },
+    imageData
+  });
+}
+
+
+
+function setLine(line,pos,axis){if(!line||pos==null)return;if(axis==="x")line.style.left=pos+"px";else line.style.top=pos+"px";}
+function updatePercentages(lines) {
+  const ol=parseInt(lines["outside-left"].style.left), il=parseInt(lines["inside-left"].style.left);
+  const ir=parseInt(lines["inside-right"].style.left), orr=parseInt(lines["outside-right"].style.left);
+  const ot=parseInt(lines["outside-top"].style.top), it=parseInt(lines["inside-top"].style.top);
+  const ib=parseInt(lines["inside-bottom"].style.top), ob=parseInt(lines["outside-bottom"].style.top);
+  const L=il-ol,R=orr-ir,T=it-ot,B=ob-ib;
+  const pctL=Math.round((L/(L+R))*100),pctR=100-pctL,pctT=Math.round((T/(T+B))*100),pctB=100-pctT;
+  return {pctL,pctR,pctT,pctB};
+}
+function calculateAxisGrade(pct){const diff=Math.abs(50-pct);if(diff<=1)return 10;else if(diff<=2.5)return 9.5;else if(diff<=5)return 9;else if(diff<=7.5)return 8.5;else if(diff<=10)return 8;else if(diff<=12.5)return 7.5;else if(diff<=15)return 7;else if(diff<=17.5)return 6.5;else if(diff<=20)return 6;else if(diff<=22.5)return 5.5;else return"Miscut";}
+function calculateAveragedGrade(data){const lrGrade=calculateAxisGrade(data.pctL);const tbGrade=calculateAxisGrade(data.pctT);if(lrGrade==="Miscut"||tbGrade==="Miscut")return{lrGrade,tbGrade,avgGrade:"Miscut"};let avg=(lrGrade+tbGrade)/2;avg=Math.floor(avg*2)/2;return{lrGrade,tbGrade,avgGrade:avg};}
+function calculateFinalGrade(){const f=window.frontGrade,b=window.backGrade,finalBox=document.getElementById('final-grade');if(!f||!b)return;if(f==="Miscut"||b==="Miscut"){finalBox.textContent="Final Grade: Miscut";window.finalGrade="Miscut";return;}let avg=(f+b)/2;avg=Math.floor(avg*2)/2;finalBox.textContent=`Final Grade: ${avg}`;window.finalGrade=avg;}
+document.getElementById('show-result-btn').addEventListener('click',()=>{document.getElementById('grade-result').value=window.finalGrade||"N/A";});
+setupSide("front");
+setupSide("back");
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+function saveCCTData(prefix, lines, grade) {
+  try {
+    // === Collect all line positions safely ===
+    const data = {};
+    for (const key in lines) {
+      const el = lines[key];
+      if (!el) continue;
+      const left = el.style.left || null;
+      const top = el.style.top || null;
+      data[key] = { left, top };
+    }
+
+    // === Always get the current image ===
+    const imgEl = document.getElementById(`cct-img-${prefix}`);
+    const imgSrc = imgEl ? imgEl.src || null : null;
+
+    // === Final data object ===
+    const obj = {
+      image: imgSrc,
+      lines: data,
+      grade: grade || window[`${prefix}Grade`] || null,
+      timestamp: new Date().toISOString(),
+    };
+
+    // === Find ACF input ===
+    const $acfField = jQuery(`.acf-field[data-name="cct_${prefix}_data"] input[name^="acf[field_"]`);
+    if ($acfField.length) {
+      $acfField.val(JSON.stringify(obj, null, 2)).trigger('change');
+      console.log(`Saved ${prefix} data`, obj);
+    } else {
+      console.warn(`Could not find ACF field for cct_${prefix}_data`);
+    }
+  } catch (e) {
+    console.error(`Error saving CCT ${prefix} data:`, e);
+  }
+}
